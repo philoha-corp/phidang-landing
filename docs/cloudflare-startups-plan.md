@@ -50,14 +50,18 @@ Core security/networking (DDoS, WAF, CDN, DNS) is free regardless of tier.
   Corp`; the landing explicitly ties them together ("Built by Phi Dang", product = The
   Magic Habit) so the reviewer sees a coherent story despite the name vs domain delta.
 - **Email**: `founder@phidang.dev`.
-- **Deploy target for landing**: Coolify (same infra as the other apps), Dockerfile build.
+- **Deploy target for landing**: **Cloudflare Pages** (project `phidang-landing`).
+  Superseded the original Coolify/Dockerfile plan — Pages keeps the static landing on
+  Cloudflare's own edge and dogfoods the platform for the Startups application. Apex +
+  `www` point at the project via proxied CNAMEs; see project README.
 
 ## 4. Remaining steps
 
 1. **Email** — Cloudflare Dashboard → `phidang.dev` → Email → Email Routing → create
    `founder@phidang.dev` forwarding to the personal Gmail. (Dashboard task.)
-2. **Deploy landing** — push `phidang-landing` to git, create Coolify app bound to
-   `https://phidang.dev` (see project README). Verify `curl -I https://phidang.dev` → `200`.
+2. **Deploy landing** — ✅ done. Deployed to **Cloudflare Pages** (`phidang-landing`),
+   apex + `www` attached as custom domains via proxied CNAMEs. `curl -I https://phidang.dev`
+   → `200` (`server: cloudflare`). See project README for redeploy steps.
 3. **Coherence polish** — keep GitHub org `philoha-corp` public; pin the Magic Habit repo.
 4. **Apply** — fill the form (values below). Reviews typically complete < 48h.
 5. **After approval** — spend credits on D1 / R2 / Workers AI / Pages for The Magic

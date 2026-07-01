@@ -1,0 +1,8 @@
+{
+  // Cloudflare Pages project for the Philoha Corp landing.
+  // Buildless: `public/` is uploaded as-is (single static index.html).
+  // Deploy: `npx wrangler pages deploy` (see README).
+  "name": "phidang-landing",
+  "compatibility_date": "2026-07-01",
+  "pages_build_output_dir": "public"
+}
